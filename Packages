@@ -1,4 +1,4 @@
-Package: anondev.LocalIAPStore
+Package: com.yourepo.speedmx.localiapstore
 Name: LocalIAPStore
 Version: 2.0
 Architecture: iphoneos-arm
