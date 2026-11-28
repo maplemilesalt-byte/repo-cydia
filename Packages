@@ -4,8 +4,8 @@ Version: 2.0
 Architecture: iphoneos-arm
 Description: In-App-Purchases crack by anondev. I AM JUST ARCHIVING THIS
 Maintainer: Maple
-Filename: debs/anondev.LocalIAPStore_1.4-1_iphoneos-arm.deb
-Size: 72877056
+Filename: debs/com.yourepo.speedmx.localiapstore_1.4-4_iphoneos-arm.deb
+Size: 70246
 Section: Tweaks
 Package: com.maple.iamrich
 Name: I Am Rich
