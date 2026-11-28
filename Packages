@@ -6,6 +6,7 @@ Description: In-App-Purchases crack by anondev. I AM JUST ARCHIVING THIS
 Maintainer: Maple
 Filename: debs/anondev.LocalIAPStore_1.4-1_iphoneos-arm.deb
 Size: 72877056
+Section: Tweaks
 Package: com.maple.iamrich
 Name: I Am Rich
 Version: 1.0
