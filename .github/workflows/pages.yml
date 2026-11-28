@@ -2,12 +2,14 @@ name: Build and publish Cydia repository
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - 'debs/**'
       - 'Packages'
       - 'index.html'
       - '.github/workflows/pages.yml'
+
   workflow_dispatch:
 
 permissions:
@@ -16,35 +18,73 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
   build-and-deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+
     steps:
+      # Checkout
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Cydia package indexes
+      # Dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev
-          dpkg-scanpackages -m debs /dev/null > Packages
-          gzip -9 -kf Packages
+          sudo apt-get install -y dpkg-dev gzip
+
+      # Generate repository indexes
+      - name: Generate Cydia package indexes
+        run: |
+          set -e
+
+          mkdir -p debs
+
+          echo "Scanning Debian packages..."
+
+          dpkg-scanpackages --multiversion debs /dev/null > Packages
+
+          echo "Compressing Packages..."
+
+          gzip -n -9 -c Packages > Packages.gz
+
+          echo "Generating Release..."
+
+          cat > Release << EOF
+          Origin: Maple's Cydia Repository
+          Label: Maple Repo
+          Suite: stable
+          Version: 1.0
+          Architectures: iphoneos-arm iphoneos-arm64
+          Components: main
+          Description: Maple's jailbreak package repository
+          EOF
+
+          echo "Repository generated successfully!"
+
+          echo "Packages:"
+          cat Packages
+
           touch .nojekyll
 
+      # Configure GitHub Pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      # Upload
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
+      # Deploy
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
